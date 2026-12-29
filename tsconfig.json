@@ -1,0 +1,18 @@
+// What svelte-check (and an editor) reads: the interface and the app in the browser's library, and the tests. The inner
+// layers they import are checked here again as sources, and on their own, stricter, in tsconfig.layers.json.
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["svelte", "vite/client"],
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": {
+      "$domain": ["./src/domain/index.ts"],
+      "$data": ["./src/data/index.ts"],
+      "$presentation": ["./src/presentation/index.ts"],
+      "$ui": ["./src/ui/index.ts"]
+    }
+  },
+  "include": ["src/ui/**/*.ts", "src/ui/**/*.svelte", "src/app/**/*.ts"]
+}

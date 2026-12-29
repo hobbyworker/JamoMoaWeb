@@ -1,0 +1,11 @@
+node_modules/
+dist/
+build/
+package-lock.json
+
+# The READMEs keep their tables unpadded.
+README.md
+docs/
+
+# A copy of DevGuide's original, replaced by its sync tool — never edited here.
+scripts/check-layers.mjs

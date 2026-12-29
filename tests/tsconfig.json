@@ -1,0 +1,17 @@
+// The tests: every layer as sources, with Node's types, which the browser's code must not see.
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node", "svelte", "vite/client"],
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "paths": {
+      "$domain": ["../src/domain/index.ts"],
+      "$data": ["../src/data/index.ts"],
+      "$presentation": ["../src/presentation/index.ts"],
+      "$ui": ["../src/ui/index.ts"]
+    }
+  },
+  "include": ["**/*.ts", "../src/ui/**/*.svelte"]
+}

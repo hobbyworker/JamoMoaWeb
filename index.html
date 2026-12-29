@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>JamoMoa Web — development page</title>
+        <!-- For development only: a stand-in for the page that holds the converter, with a header and footer of its
+             own, and switches for the language, the page's dark mode and the width the page gives the converter. -->
+        <style>
+            /* The page's colour scheme as a Hugo theme sets it: data-theme-mode on <html>, auto by default. */
+            :root {
+                color-scheme: light dark;
+                --page: light-dark(#ffffff, #16161a);
+                --text: light-dark(#1d1d1f, #e8e8ed);
+                --line: light-dark(#d2d2d7, #3a3a3f);
+            }
+            :root[data-theme-mode="light"] {
+                color-scheme: light;
+            }
+            :root[data-theme-mode="dark"] {
+                color-scheme: dark;
+            }
+            /* The one line a page adds for the converter to follow its colour scheme; without it the converter
+               follows the device. */
+            jamomoa-converter {
+                color-scheme: inherit;
+            }
+            body {
+                margin: 0;
+                background: var(--page);
+                color: var(--text);
+                font:
+                    16px/1.6 system-ui,
+                    sans-serif;
+            }
+            header,
+            footer {
+                border-bottom: 1px solid var(--line);
+                padding: 12px 24px;
+                display: flex;
+                gap: 16px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            footer {
+                border-top: 1px solid var(--line);
+                border-bottom: 0;
+                color: #888;
+                font-size: 14px;
+            }
+            main {
+                margin: 32px auto;
+                padding: 0 16px;
+            }
+            label {
+                font-size: 14px;
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <strong>Host page header (stand-in)</strong>
+            <label
+                >Language
+                <select id="lang">
+                    <option>en</option>
+                    <option>ko</option>
+                    <option>ja</option>
+                    <option>vi</option>
+                </select>
+            </label>
+            <label
+                >Dark mode
+                <select id="theme">
+                    <option>auto</option>
+                    <option>light</option>
+                    <option>dark</option>
+                </select>
+            </label>
+            <label
+                >Width
+                <select id="width">
+                    <option value="760px">760</option>
+                    <option value="1200px">1200</option>
+                    <option value="420px">420</option>
+                </select>
+            </label>
+        </header>
+        <main id="main" style="max-width: 760px">
+            <h1>JamoMoa</h1>
+            <jamomoa-converter id="converter" lang="en"></jamomoa-converter>
+        </main>
+        <footer>Host page footer (stand-in)</footer>
+        <script type="module">
+            // ?lang=ko&theme=dark&width=420 — set before the element is defined, so a screenshot can open on any of
+            // them. The theme is the page's (data-theme-mode); the element is given none. What the converter tells
+            // the page (the jamomoa event) goes to the console.
+            const params = new URLSearchParams(location.search);
+            const converter = document.getElementById("converter");
+            const lang = document.getElementById("lang");
+            const theme = document.getElementById("theme");
+            const width = document.getElementById("width");
+            const main = document.getElementById("main");
+            const applyTheme = (value) => (document.documentElement.dataset.themeMode = value);
+            if (params.get("lang")) lang.value = params.get("lang");
+            if (params.get("theme")) theme.value = params.get("theme");
+            if (params.get("width")) main.style.maxWidth = params.get("width") + "px";
+            converter.setAttribute("lang", lang.value);
+            applyTheme(theme.value);
+            lang.onchange = () => converter.setAttribute("lang", lang.value);
+            theme.onchange = () => applyTheme(theme.value);
+            width.onchange = () => (main.style.maxWidth = width.value);
+            document.addEventListener("jamomoa", (event) => console.info("jamomoa", event.detail));
+            await import("/src/app/main.ts");
+        </script>
+    </body>
+</html>
